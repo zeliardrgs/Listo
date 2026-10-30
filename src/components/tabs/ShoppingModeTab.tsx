@@ -373,7 +373,7 @@ export default function ShoppingModeTab() {
         </div>
         {storeCounts.length === 0 ? (
           <p className="mt-10 text-center text-sm text-slate-400">
-            Aucun article « à acheter » pour le moment. Ajoute des articles depuis l'onglet Liste.
+            Aucun article « à acheter » pour le moment. Ajoute des articles depuis l'onglet Articles.
           </p>
         ) : (
           <div className="grid gap-2 sm:grid-cols-2">

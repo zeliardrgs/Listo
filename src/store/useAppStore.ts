@@ -355,11 +355,12 @@ export const useAppStore = create<AppStore>()(
           items: s.items.map((it) => (it.id === id ? { ...it, checked: !it.checked } : it))
         })),
 
-      // Finishing a shopping trip closes out every checked item's recipe
-      // association (and quantity) — it was only meaningful for this trip,
-      // even for a recurring item that stays on the list. Without clearing
-      // it here, a stale contribution lingers on the item forever and gets
-      // silently summed in the next time any recipe re-adds it.
+      // Finishing a shopping trip takes every checked (bought) item off the
+      // list — Favoris included, they're just bookmarks — and closes out its
+      // recipe association and quantity, which were only meaningful for this
+      // trip. Without clearing them, a stale contribution lingers on the
+      // item and gets silently summed in the next time a recipe re-adds it.
+      // Unchecked items stay on the list for next time.
       resetCheckedForStore: (store) =>
         set((s) => ({
           items: s.items
@@ -368,12 +369,12 @@ export const useAppStore = create<AppStore>()(
               it.store === store && it.checked
                 ? {
                     ...it,
-                    toBuy: it.recurring,
+                    toBuy: false,
                     checked: false,
                     fromRecipes: undefined,
                     recipeQuantities: undefined,
-                    quantity: it.recurring ? it.defaultQuantity : undefined,
-                    unit: it.recurring ? it.defaultUnit : undefined
+                    quantity: undefined,
+                    unit: undefined
                   }
                 : it
             )
