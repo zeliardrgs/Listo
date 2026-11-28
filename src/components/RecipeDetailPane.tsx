@@ -497,14 +497,24 @@ export default function RecipeDetailPane({
                 ))}
               </div>
             )}
-            <button
-              type="button"
-              onClick={() => switchMode('edit')}
-              title="Modifier"
-              className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-brand-600 dark:text-brand-300 shadow-md hover:bg-white dark:hover:bg-[#5b3d94]"
-            >
-              <EditIcon className="h-4 w-4" />
-            </button>
+            <div className="absolute right-3 top-3 flex gap-2">
+              <button
+                type="button"
+                onClick={() => switchMode('edit')}
+                title="Modifier"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-brand-600 dark:text-brand-300 shadow-md hover:bg-white dark:hover:bg-[#5b3d94]"
+              >
+                <EditIcon className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={attemptClose}
+                title="Fermer"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-slate-600 dark:text-slate-300 shadow-md hover:bg-white dark:hover:bg-[#5b3d94]"
+              >
+                <CrossIcon className="h-5 w-5" />
+              </button>
+            </div>
           </>
         ) : (
           <>
@@ -1044,7 +1054,7 @@ export default function RecipeDetailPane({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative flex h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl bg-white dark:bg-[#5b3d94] shadow-xl sm:rounded-2xl lg:max-w-2xl"
+        className="relative flex h-[92vh] supports-[height:100dvh]:h-[92dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl bg-white dark:bg-[#5b3d94] shadow-xl sm:rounded-2xl lg:max-w-2xl"
         style={tiltStyle}
       >
         {content}
